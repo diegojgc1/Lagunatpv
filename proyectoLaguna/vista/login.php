@@ -1,5 +1,7 @@
 <?php
 
+//CAMBIO APLICADO EN WINDOWS 11 PARRA PROBAR GIT
+
 //Credenciales para administrador: usuario: julen password: admin
 //credenciales para camarero: usuario: pedro password: cein
 session_start();
