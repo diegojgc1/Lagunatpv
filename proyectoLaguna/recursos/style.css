@@ -1,0 +1,676 @@
+/* ===================================================
+   1. ESTILOS GLOBALES (Para todas las páginas)
+   =================================================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(180deg, #0f3c78 0%, #071e3d 100%);
+    background-attachment: fixed; 
+    color: #333;
+    min-height: 100vh;
+}
+
+.body-navegar {
+    background: linear-gradient(180deg, #6d84a1 0%, #1c385c 100%);
+    background-attachment: fixed;
+    
+}
+/* ===================================================
+   2. PANTALLA DE LOGIN 
+   =================================================== */
+.login-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #0f3c78; 
+}
+
+.login-container {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-container h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+/* ===================================================
+   3. COMPONENTES (Formularios y Alertas)
+   =================================================== */
+.form-group {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #555;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: all 0.3s;
+}
+
+input.error {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+}
+
+button {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.alert {
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.alert-error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+.alert-info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+
+/* ===================================================
+   4. PANEL TPV Y DASHBOARD
+   =================================================== */
+.top-bar {
+    background: #0f3c78;
+    color: #fff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+.text-center{
+    color: white;
+}
+.panel {
+    background-color: #0f3c78;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.panel2 {
+    background: #0f3c78 !important;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    max-width: 50%;      
+    margin: 0 auto;     
+    width: 90%;  
+}
+
+.panel3 {
+    background: #0f3c78 !important;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    max-width: 80%;    
+    margin: 0 auto;   
+    width: 90%; 
+}
+.mesa-btn {
+    height: 100px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.tpv-logo {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 80%;
+}
+
+.logo-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.tpv-logo2 {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 80%;
+  border: 2px solid #0f3c78;
+  vertical-align: middle;
+}
+
+.tpv-logo2:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 18px rgba(15, 60, 120, 0.25);
+}
+
+/* ===================================================
+   ESTILOS TPV
+   =================================================== */
+
+/* Contenedor principal TPV con altura fija en escritorio */
+.tpv-container {
+    width: 100%;
+    min-height: calc(100vh - 120px); /* Ajusta según la barra inferior */
+}
+
+/* Todos los paneles con altura completa */
+.tpv-panel.h-100 {
+    height: 100% !important;
+    min-height: 0; 
+}
+
+/* Contenedor del ticket con scroll */
+.tpv-ticket-container {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Asegurar que la tabla no haga crecer el contenedor */
+.tpv-ticket-table {
+    background-color: white;
+    border-radius: 6px;
+    margin-bottom: 0;
+}
+
+/* PRODUCTOS: Contenedor con scroll */
+.tpv-productos-container {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 5px;
+}
+
+/* Botones de productos */
+.tpv-producto-btn {
+    width: 100%;
+    height: 80px !important;
+    padding: 5px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items:normal;
+    text-align: center;
+    font-size: 0.85rem !important;
+    line-height: 1.2;
+    border-radius: 6px;
+    overflow: hidden;
+    white-space: normal;
+    word-break: break-word;
+}
+
+/* Grid de productos */
+.tpv-productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px;
+}
+
+/* ===================================================
+   ESCRITORIO / TABLET
+   =================================================== */
+@media (min-width: 768px) {
+    /* Contenedor principal con altura fija */
+    .tpv-container {
+        height: calc(100vh - 120px);
+        max-height: calc(100vh - 120px);
+        overflow: hidden;
+    }
+    
+    /* Fila que contiene los 3 paneles */
+    .row.g-2:first-of-type {
+        height: calc(100% - 70px); /* Resta la altura de la barra inferior */
+    }
+    
+    /* Todos los paneles superiores con altura uniforme */
+    .col-12.col-md-4,
+    .col-12.col-md-2,
+    .col-12.col-md-6 {
+        height: 100%;
+    }
+    
+    /* Paneles individuales */
+    .tpv-panel {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+    }
+    
+    /* Ajuste específico para el teclado */
+    .tpv-keypad .flex-grow-1 {
+        display: flex;
+        align-items: center;
+    }
+    
+    .tpv-keypad .row {
+        flex: 1;
+    }
+}
+
+/* ===================================================
+   MÓVIL
+   =================================================== */
+@media (max-width: 767px) {
+    /* En móvil, comportamiento normal */
+    .tpv-panel {
+        margin-bottom: 10px;
+        height: auto !important;
+    }
+    
+    .col-12.col-md-4,
+    .col-12.col-md-2,
+    .col-12.col-md-6 {
+        height: auto;
+    }
+    
+    /* Alturas específicas para móvil */
+    .col-12.col-md-4 .tpv-panel {
+        max-height: 300px; /* Altura máxima para el ticket en móvil */
+    }
+    
+    .tpv-ticket-container {
+        max-height: 200px;
+    }
+    
+    /* Ajuste visual en móvil */
+    .tpv-ticket-table {
+        font-size: 0.85rem;
+    }
+    
+    /* Productos en móvil */
+    .tpv-productos-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+    
+    .tpv-producto-btn {
+        height: 70px !important;
+        font-size: 0.8rem !important;
+    }
+}
+
+/* Clase para igualar alturas en escritorio */
+@media (min-width: 768px) {
+    .equal-height-row {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    
+    .equal-height-row > div[class*="col-"] {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .equal-height-row .panel {
+        flex: 1;
+    }
+}
+
+/* ===================================================
+   TPV - TECLADO
+   =================================================== */
+
+/* Botones del teclado numérico */
+.tpv-key {
+    border-radius: 8px !important;
+    border: none !important;
+    transition: all 0.2s ease !important;
+    padding: 5px 3px !important;
+    min-height: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Botones numéricos */
+.btn-num {
+    background: linear-gradient(145deg, #6c757d, #5a6268) !important;
+    color: white !important;
+    font-weight: bold;
+    border-bottom: 3px solid #545b62 !important;
+}
+
+.btn-num:hover {
+    background: linear-gradient(145deg, #5a6268, #4e555b) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-num:active {
+    transform: translateY(1px);
+    border-bottom: 2px solid #545b62 !important;
+}
+
+/* Botones de acción */
+.btn-action {
+    font-weight: bold !important;
+    border-bottom: 3px solid !important;
+}
+
+.btn-clear {
+    background: linear-gradient(145deg, #ffc107, #e0a800) !important;
+    color: #212529 !important;
+    border-bottom-color: #d39e00 !important;
+}
+
+.btn-clear:hover {
+    background: linear-gradient(145deg, #e0a800, #c69500) !important;
+    transform: translateY(-2px);
+}
+
+.btn-enter {
+    background: linear-gradient(145deg, #28a745, #218838) !important;
+    color: white !important;
+    border-bottom-color: #1e7e34 !important;
+}
+
+.btn-enter:hover {
+    background: linear-gradient(145deg, #218838, #1e7e34) !important;
+    transform: translateY(-2px);
+}
+
+/* Iconos del teclado */
+.key-icon {
+    font-size: 1.5rem !important;
+    line-height: 1;
+}
+
+.key-label {
+    font-size: 0.65rem;
+    opacity: 0.9;
+}
+
+.key-number {
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* ===================================================
+   TPV - CATEGORÍAS
+   =================================================== */
+
+/* Grid de categorías compacto */
+.tpv-categorias-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 10px;
+    margin-bottom: 15px !important;
+    min-height: 90px;
+}
+
+/* Botones de categoría */
+.tpv-categoria-btn {
+    background: linear-gradient(145deg, #5a6268, #4e555b);
+    border: none;
+    border-radius: 12px;
+    padding: 12px 5px;
+    text-decoration: none;
+    color: white;
+    transition: all 0.3s ease;
+    height: 85px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+    border-bottom: 3px solid #495056;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.tpv-categoria-btn:hover {
+    background: linear-gradient(145deg, #78848f, #406181);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    color: #f8f9fa;
+    text-decoration: none;
+}
+
+.tpv-categoria-btn:active {
+    transform: translateY(1px);
+    border-bottom: 2px solid #495056;
+}
+
+/* Icono de categoría */
+.categoria-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 6px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.categoria-nombre {
+    font-size: 0.75rem;
+    line-height: 1.2;
+    font-weight: 500;
+    max-width: 100%;
+    padding: 0 3px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ===================================================
+   TPV - PRODUCTOS MEJORADOS
+   =================================================== */
+
+.tpv-producto-btn {
+    background: linear-gradient(145deg, #ffffff, #f8f9fa);
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 10px 5px !important;
+    height: 85px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.05);
+    position: relative;
+    overflow: hidden;
+}
+
+.tpv-producto-btn:hover {
+    background: linear-gradient(145deg, #f8f9fa, #e9ecef);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    border-color: #007bff;
+}
+
+.tpv-producto-btn:active {
+    transform: translateY(0);
+}
+
+/* Contenido de los productos */
+.producto-nombre {
+    font-size: 0.8rem;
+    text-align: center;
+    line-height: 1.1;
+    margin-bottom: 4px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-height: 2.2em;
+}
+
+.producto-precio {
+    font-size: 0.9rem;
+    background: rgba(0, 123, 255, 0.1);
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-top: 5px !important;
+}
+
+/* ===================================================
+   ESCRITORIO / TABLET
+   =================================================== */
+@media (min-width: 768px) {
+    /* Teclado más grande en escritorio */
+    .tpv-key {
+        min-height: 80px;
+    }
+    
+    .key-icon {
+        font-size: 2rem !important;
+    }
+    
+    .key-number {
+        font-size: 2rem;
+    }
+    
+    /* Categorías más grandes en escritorio */
+    .tpv-categorias-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 12px;
+    }
+    
+    .tpv-categoria-btn {
+        height: 95px;
+        padding: 15px 5px;
+    }
+    
+    .categoria-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 1.3rem;
+    }
+    
+    .categoria-nombre {
+        font-size: 0.8rem;
+    }
+    
+    /* Productos más grandes en escritorio */
+    .tpv-producto-btn {
+        height: 95px !important;
+        padding: 12px 5px !important;
+    }
+    
+    .producto-nombre {
+        font-size: 0.85rem;
+    }
+    
+    .producto-precio {
+        font-size: 0.95rem;
+    }
+}
+
+/* ===================================================
+   MÓVIL
+   =================================================== */
+@media (max-width: 767px) {
+    /* Teclado más compacto en móvil */
+    .tpv-key {
+        min-height: 60px;
+        padding: 6px 2px !important;
+    }
+    
+    .key-icon {
+        font-size: 1.5rem !important;
+    }
+    
+    .key-number {
+        font-size: 1.5rem;
+    }
+    
+    /* Categorías más compactas en móvil */
+    .tpv-categorias-grid {
+        grid-template-columns: repeat(auto-fill, minmax(75px, 1fr));
+        gap: 8px;
+    }
+    
+    .tpv-categoria-btn {
+        height: 75px;
+        padding: 8px 3px;
+    }
+    
+    .categoria-icon {
+        width: 30px;
+        height: 30px;
+        font-size: 1rem;
+        margin-bottom: 4px;
+    }
+    
+    .categoria-nombre {
+        font-size: 0.7rem;
+    }
+    
+    /* Productos más compactos en móvil */
+    .tpv-producto-btn {
+        height: 75px !important;
+        padding: 8px 3px !important;
+    }
+    
+    .producto-nombre {
+        font-size: 0.75rem;
+    }
+    
+    .producto-precio {
+        font-size: 0.8rem;
+        padding: 1px 6px;
+    }
+}
+
+/* ===================================================
+   ANIMACIONES Y EFECTOS
+   =================================================== */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.btn-enter:active {
+    animation: pulse 0.3s ease;
+}
+
+/* Efecto de "clic" para todos los botones */
+.tpv-key:active,
+.tpv-categoria-btn:active,
+.tpv-producto-btn:active {
+    transition: transform 0.1s ease;
+}
+
+/* Resaltar categoría activa dinámicamente */
+.tpv-categoria-btn[href*="categoria=<?= $idCategoria ?>"] {
+    background: linear-gradient(145deg, #007bff, #0056b3);
+    border-bottom: 3px solid #004a99;
+}
